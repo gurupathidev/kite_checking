@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="McpClient.Api/McpClient.Api.csproj" />
+  <Project Path="McpClient.Web/McpClient.Web.csproj" />
+</Solution>

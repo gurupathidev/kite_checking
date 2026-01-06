@@ -1,0 +1,30 @@
+@inherits LayoutComponentBase
+
+<div class="app-container">
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>MCP Client</h2>
+        </div>
+        <ul class="nav-menu">
+            <li>
+                <a href="/" class="nav-link">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </a>
+            </li>
+            <li>
+                <a href="/mcp-servers" class="nav-link">
+                    <span class="icon">🔌</span>
+                    <span>MCP Servers</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>Powered by Ollama</p>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        @Body
+    </main>
+</div>
