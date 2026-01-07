@@ -1,11 +1,3 @@
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.csproj.AssemblyReference.cache
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/rpswa.dswa.cache.json
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.GeneratedMSBuildEditorConfig.editorconfig
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.AssemblyInfoInputs.cache
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.AssemblyInfo.cs
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.csproj.CoreCompileInputs.cache
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.MvcApplicationPartsAssemblyInfo.cs
-/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.MvcApplicationPartsAssemblyInfo.cache
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/appsettings.Development.json
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/appsettings.json
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/McpClient.Api.staticwebassets.endpoints.json
@@ -21,6 +13,15 @@
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.csproj.AssemblyReference.cache
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/rpswa.dswa.cache.json
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.GeneratedMSBuildEditorConfig.editorconfig
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.AssemblyInfoInputs.cache
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.AssemblyInfo.cs
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.csproj.CoreCompileInputs.cache
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.MvcApplicationPartsAssemblyInfo.cs
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.MvcApplicationPartsAssemblyInfo.cache
+/Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/McpClient.Api.sourcelink.json
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/rjimswa.dswa.cache.json
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/kumaragurupathinesathurai/MyDoc/GitHubRepo/Development/Kite_Checking/McpClient.Api/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json

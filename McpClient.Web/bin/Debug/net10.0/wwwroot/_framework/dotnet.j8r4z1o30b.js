@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "McpClient.Web",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-kxouEvj4PSIEWY5oBO62YJXE7Xxyoi8G7zoUsBhYKaM=",
+    "hash": "sha256-Qj/PfECFevOBevJIFvRtaAqDdjjNYvyNgTmKv7azxoU=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.cs8mcre4gh.js"
@@ -1039,15 +1039,15 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "McpClient.Web.wasm",
-        "name": "McpClient.Web.l3yfs4a6ig.wasm",
-        "integrity": "sha256-YaaxbJ7fcfAjWpIiiUDQo9fQ2t8RkF7c838Qy8ux5Kc="
+        "name": "McpClient.Web.2meovo204q.wasm",
+        "integrity": "sha256-+l5VTaXlvBFnM4BqMN3Ra5kO8iBlIvMQeR6UB5nNuS4="
       }
     ],
     "pdb": [
       {
         "virtualPath": "McpClient.Web.pdb",
-        "name": "McpClient.Web.79hv1gkll6.pdb",
-        "integrity": "sha256-G8of8XPPVKZxt9ujah+/3BhpjIwIR6WGSGYx1DzbefM="
+        "name": "McpClient.Web.ax3dje6imp.pdb",
+        "integrity": "sha256-4t9VwytNuXOlazJ+WTzXaIrquAf0s5SsIjsSpA8fYJM="
       }
     ],
     "libraryInitializers": [

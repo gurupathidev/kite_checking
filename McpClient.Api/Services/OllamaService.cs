@@ -11,18 +11,19 @@ public class OllamaService
     private readonly IConfiguration _configuration;
     private readonly ILogger<OllamaService> _logger;
     private readonly string _defaultModel;
+    private readonly string _baseUrl;
 
     public OllamaService(IConfiguration configuration, ILogger<OllamaService> logger)
     {
         _configuration = configuration;
         _logger = logger;
         
-        var baseUrl = _configuration["Ollama:BaseUrl"] ?? "http://localhost:11434";
+        _baseUrl = _configuration["Ollama:BaseUrl"] ?? "http://localhost:11434";
         _defaultModel = _configuration["Ollama:DefaultModel"] ?? "gpt-oss:20b";
         
-        _ollamaClient = new OllamaApiClient(baseUrl);
+        _ollamaClient = new OllamaApiClient(_baseUrl);
         _logger.LogInformation("Ollama client initialized with base URL: {BaseUrl}, default model: {Model}", 
-            baseUrl, _defaultModel);
+            _baseUrl, _defaultModel);
     }
 
     public async Task<ChatResponse> SendChatAsync(Models.Ollama.ChatRequest request)
@@ -30,6 +31,9 @@ public class OllamaService
         try
         {
             var model = string.IsNullOrEmpty(request.Model) ? _defaultModel : request.Model;
+            
+            _logger.LogInformation("Preparing chat request for model: {Model}, message count: {Count}", 
+                model, request.Messages.Count);
             
             var chatRequest = new OllamaSharp.Models.Chat.ChatRequest
             {
@@ -40,17 +44,33 @@ public class OllamaService
                 )).ToList()
             };
 
-            _logger.LogInformation("Sending chat request to Ollama with model: {Model}", model);
+            _logger.LogInformation("Sending non-streaming chat request to Ollama");
 
             ChatDoneResponseStream? lastResponse = null;
             
-            await foreach (var response in _ollamaClient.Chat(chatRequest))
+            try
             {
-                if (response != null)
+                await foreach (var response in _ollamaClient.Chat(chatRequest))
                 {
-                    lastResponse = response as ChatDoneResponseStream;
+                    if (response != null)
+                    {
+                        lastResponse = response as ChatDoneResponseStream;
+                    }
                 }
             }
+            catch (HttpRequestException ex)
+            {
+                _logger.LogError(ex, "Failed to connect to Ollama at {BaseUrl}", _baseUrl);
+                throw new HttpRequestException($"Cannot connect to Ollama. Please ensure Ollama is running at {_baseUrl}. Error: {ex.Message}", ex);
+            }
+
+            if (lastResponse == null)
+            {
+                _logger.LogWarning("No response received from Ollama");
+                throw new Exception("No response received from Ollama. The model may have failed to generate a response.");
+            }
+
+            _logger.LogInformation("Chat request completed successfully");
 
             return new ChatResponse
             {
@@ -63,16 +83,22 @@ public class OllamaService
                 Done = lastResponse?.Done ?? true
             };
         }
+        catch (HttpRequestException)
+        {
+            throw; // Re-throw HTTP exceptions as-is
+        }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error sending chat request to Ollama");
-            throw;
+            _logger.LogError(ex, "Unexpected error in SendChatAsync");
+            throw new Exception($"Error communicating with Ollama: {ex.Message}", ex);
         }
     }
 
     public async IAsyncEnumerable<ChatResponse> StreamChatAsync(Models.Ollama.ChatRequest request)
     {
         var model = string.IsNullOrEmpty(request.Model) ? _defaultModel : request.Model;
+        
+        _logger.LogInformation("Starting streaming chat for model: {Model}", model);
         
         var chatRequest = new OllamaSharp.Models.Chat.ChatRequest
         {
@@ -83,12 +109,13 @@ public class OllamaService
             )).ToList()
         };
 
-        _logger.LogInformation("Starting streaming chat with model: {Model}", model);
-
+        int chunkCount = 0;
+        
         await foreach (var chunk in _ollamaClient.Chat(chatRequest))
         {
             if (chunk != null)
             {
+                chunkCount++;
                 yield return new ChatResponse
                 {
                     Model = model,
@@ -101,6 +128,8 @@ public class OllamaService
                 };
             }
         }
+        
+        _logger.LogInformation("Streaming completed. Total chunks: {Count}", chunkCount);
     }
 
     public async Task<Models.Ollama.ListModelsResponse> ListModelsAsync()

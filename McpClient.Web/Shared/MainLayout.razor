@@ -5,6 +5,9 @@
         <div class="logo">
             <h2>MCP Client</h2>
         </div>
+        <button class="new-chat-btn" @onclick="NavigateToNewChat">
+            ⊕ New Chat
+        </button>
         <ul class="nav-menu">
             <li>
                 <a href="/" class="nav-link">
@@ -21,6 +24,7 @@
         </ul>
         <div class="sidebar-footer">
             <p>Powered by Ollama</p>
+            <p style="margin-top: 4px; font-size: 11px;">v1.0.0</p>
         </div>
     </nav>
 
@@ -28,3 +32,11 @@
         @Body
     </main>
 </div>
+
+@code {
+    private void NavigateToNewChat()
+    {
+        // This would typically navigate to a new chat
+        // For now, we'll just use the existing chat page
+    }
+}

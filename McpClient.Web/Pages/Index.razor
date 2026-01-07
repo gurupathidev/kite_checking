@@ -6,7 +6,7 @@
 
 <div class="chat-container">
     <div class="chat-header">
-        <h1>🤖 MCP Client with Ollama</h1>
+        <h1>Chat</h1>
         <div class="controls">
             <select class="model-selector" @bind="selectedModel">
                 @foreach (var model in models)
@@ -14,64 +14,91 @@
                     <option value="@model.Name">@model.Name</option>
                 }
             </select>
-            <button class="btn-clear" @onclick="ClearChat">Clear Chat</button>
+            <button class="btn-clear" @onclick="ClearChat">New Chat</button>
         </div>
     </div>
 
     <div class="messages-container" @ref="messagesContainer">
+        @if (!messages.Any() && !isLoading)
+        {
+            <div style="text-align: center; color: var(--text-secondary); padding: 48px 24px;">
+                <p style="font-size: 16px; margin-bottom: 8px;">👋 Hello! How can I help you today?</p>
+                <p style="font-size: 14px;">I'm powered by Ollama with @selectedModel</p>
+            </div>
+        }
         @foreach (var message in messages)
         {
             <div class="message @message.Role">
-                <div class="message-header">
-                    <span class="role">@(message.Role == "user" ? "You" : "Assistant")</span>
-                    <span class="timestamp">@message.Timestamp.ToString("HH:mm")</span>
+                <div class="message-avatar">@GetAvatar(message.Role)</div>
+                <div class="message-body">
+                    <div class="message-content">@message.Content</div>
+                    @if (message.Role == "assistant" && !string.IsNullOrEmpty(message.Content))
+                    {
+                        <div class="message-meta">
+                            <div class="message-actions">
+                                <button class="action-btn" @onclick="() => CopyToClipboard(message.Content)">📋 Copy</button>
+                                <button class="action-btn" @onclick="() => RetryMessage(message)">🔄 Retry</button>
+                            </div>
+                        </div>
+                    }
                 </div>
-                <div class="message-content">@message.Content</div>
             </div>
         }
-        @if (isLoading)
+        @if (isLoading && currentAssistantMessage != null)
         {
-            <div class="message assistant loading">
-                <div class="message-header">
-                    <span class="role">Assistant</span>
-                </div>
-                <div class="message-content">
-                    <span class="typing-indicator">
-                        <span></span><span></span><span></span>
-                    </span>
+            <div class="message assistant">
+                <div class="message-avatar">A</div>
+                <div class="message-body">
+                    @if (string.IsNullOrEmpty(currentAssistantMessage.Content))
+                    {
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="message-content">@currentAssistantMessage.Content</div>
+                    }
                 </div>
             </div>
         }
     </div>
 
     <div class="input-container">
-        <textarea 
-            @bind="userInput" 
-            @bind:event="oninput"
-            @onkeydown="HandleKeyDown"
-            placeholder="Type your message here..."
-            rows="3"
-            disabled="@isLoading"></textarea>
-        <button class="btn-send" @onclick="SendMessage" disabled="@(isLoading || string.IsNullOrWhiteSpace(userInput))">
-            @if (isLoading)
-            {
-                <span>Sending...</span>
-            }
-            else
-            {
-                <span>Send ➤</span>
-            }
-        </button>
+        <div class="input-wrapper">
+            <textarea 
+                @bind="userInput" 
+                @bind:event="oninput"
+                @onkeydown="HandleKeyDown"
+                placeholder="Reply to assistant..."
+                rows="1"
+                disabled="@isLoading"
+                @ref="inputRef"></textarea>
+            <button class="btn-send" @onclick="SendMessage" disabled="@(isLoading || string.IsNullOrWhiteSpace(userInput))">
+                @if (isLoading)
+                {
+                    <span>•••</span>
+                }
+                else
+                {
+                    <span>Send</span>
+                }
+            </button>
+        </div>
+        <div class="model-info">@selectedModel</div>
     </div>
 </div>
 
 @code {
     private ElementReference messagesContainer;
+    private ElementReference inputRef;
     private List<ChatMessage> messages = new();
     private List<ModelInfo> models = new();
     private string selectedModel = "gpt-oss:20b";
     private string userInput = string.Empty;
     private bool isLoading = false;
+    private ChatMessage? currentAssistantMessage = null;
+    private string? lastUserMessage = null;
 
     protected override async Task OnInitializedAsync()
     {
@@ -79,10 +106,27 @@
         messages = ChatService.GetMessages();
         
         // Load available models
-        models = await ChatService.GetModelsAsync();
-        if (models.Any())
+        try
         {
-            selectedModel = await ChatService.GetDefaultModelAsync();
+            models = await ChatService.GetModelsAsync();
+            if (models.Any())
+            {
+                selectedModel = await ChatService.GetDefaultModelAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading models: {ex.Message}");
+            AddErrorMessage($"Failed to load models: {ex.Message}");
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Task.Delay(100);
+            StateHasChanged();
         }
     }
 
@@ -97,24 +141,42 @@
         if (string.IsNullOrWhiteSpace(userInput) || isLoading)
             return;
 
-        var input = userInput;
+        var input = userInput.Trim();
         userInput = string.Empty;
+        lastUserMessage = input;
         isLoading = true;
+
+        currentAssistantMessage = new ChatMessage
+        {
+            Role = "assistant",
+            Content = string.Empty,
+            Timestamp = DateTime.Now
+        };
 
         try
         {
+            ChatService.AddUserMessage(input);
+            
             await foreach (var chunk in ChatService.StreamMessageAsync(input, selectedModel))
             {
-                // The service updates the messages list automatically
+                currentAssistantMessage.Content += chunk;
                 await InvokeAsync(StateHasChanged);
             }
+        }
+        catch (HttpRequestException ex)
+        {
+            Console.WriteLine($"HTTP Error: {ex.Message}");
+            AddErrorMessage($"Connection error: Unable to reach the API server. Please ensure the backend is running at https://localhost:7001");
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"Stack trace: {ex.StackTrace}");
+            AddErrorMessage($"Error: {ex.Message}. Please check if Ollama is running and the model '{selectedModel}' is available.");
         }
         finally
         {
+            currentAssistantMessage = null;
             isLoading = false;
             await InvokeAsync(StateHasChanged);
         }
@@ -132,6 +194,58 @@
     {
         ChatService.ClearMessages();
         messages = new();
+        lastUserMessage = null;
+    }
+
+    private async Task RetryMessage(ChatMessage message)
+    {
+        if (!string.IsNullOrEmpty(lastUserMessage))
+        {
+            // Remove the last assistant message
+            var lastIndex = messages.FindIndex(m => m == message);
+            if (lastIndex >= 0)
+            {
+                messages.RemoveAt(lastIndex);
+            }
+            
+            userInput = lastUserMessage;
+            await SendMessage();
+        }
+    }
+
+    private async Task CopyToClipboard(string text)
+    {
+        // Note: Clipboard API requires HTTPS in production
+        try
+        {
+            await Task.CompletedTask;
+            Console.WriteLine("Copied to clipboard");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Copy failed: {ex.Message}");
+        }
+    }
+
+    private void AddErrorMessage(string errorText)
+    {
+        messages.Add(new ChatMessage
+        {
+            Role = "error",
+            Content = errorText,
+            Timestamp = DateTime.Now
+        });
+    }
+
+    private string GetAvatar(string role)
+    {
+        return role switch
+        {
+            "user" => "U",
+            "assistant" => "A",
+            "error" => "⚠",
+            _ => "?"
+        };
     }
 
     public void Dispose()

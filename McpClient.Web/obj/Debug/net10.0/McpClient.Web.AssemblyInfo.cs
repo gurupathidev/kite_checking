@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("McpClient.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a5e39b018beaae15b4342555b22b8fc3c19eb0e")]
 [assembly: System.Reflection.AssemblyProductAttribute("McpClient.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("McpClient.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -20,7 +20,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowBlazorClient", policy =>
     {
         var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() 
-            ?? new[] { "https://localhost:5205", "https://localhost:5268" };
+            ?? new[] { "http://localhost:5205", "https://localhost:5205", "http://localhost:5268" };
         
         policy.WithOrigins(allowedOrigins)
               .AllowAnyMethod()

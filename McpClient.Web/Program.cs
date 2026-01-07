@@ -10,7 +10,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 // Configure HttpClient to point to the backend API
 builder.Services.AddScoped(sp => new HttpClient 
 { 
-    BaseAddress = new Uri("https://localhost:5268")
+    BaseAddress = new Uri("http://localhost:5268")
 });
 
 // Add custom services
